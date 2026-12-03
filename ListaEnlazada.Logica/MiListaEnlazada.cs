@@ -1,8 +1,8 @@
 ﻿using System;
-// Commit 3: Implementación de métodos de análisis numérico.
+// Commit 4: Implementación de algoritmos de búsqueda.
 // Descripción técnica:
-// EsPar y EsPrimo revisan cada dato. ObtenerPares y ObtenerPrimos
-// recorren la lista y crean una nueva lista con los resultados.
+// Se recorre la lista para encontrar la primera coincidencia,
+// contar las comparaciones y obtener todas las posiciones encontradas.
 namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
 {
     public class MiListaEnlazada
@@ -178,6 +178,69 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
             }
 
             return primos;
+        }
+        // Busca un dato en la lista y devuelve su primera posición.
+        public int BusquedaSecuencial(int dato)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == dato)
+                {
+                    return posicion;
+                }
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            return -1;
+        }
+
+        // Busca un dato y cuenta las comparaciones realizadas.
+        public int BusquedaSecuencialMejorada(int dato, out int comparaciones)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            comparaciones = 0;
+
+            while (actual != null)
+            {
+                comparaciones++;
+
+                if (actual.Dato == dato)
+                {
+                    return posicion;
+                }
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            return -1;
+        }
+
+        // Obtiene todas las posiciones donde aparece el dato buscado.
+        public MiListaEnlazada BuscarTodos(int dato)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int posicion = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == dato)
+                {
+                    posiciones.Agregar(posicion);
+                }
+
+                actual = actual.Siguiente;
+                posicion++;
+            }
+
+            return posiciones;
         }
     }
 }
