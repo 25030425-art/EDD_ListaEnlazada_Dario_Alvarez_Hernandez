@@ -4,7 +4,6 @@
 // También se controla el inicio, el final y la cantidad de nodos.
 
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 
 namespace ListaEnlazada.Logica
