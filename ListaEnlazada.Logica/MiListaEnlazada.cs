@@ -1,14 +1,32 @@
-﻿using System;
-// Commit 4: Implementación de algoritmos de búsqueda.
+﻿// Commit 2: Implementación de la lista enlazada y operaciones básicas.
 // Descripción técnica:
-// Se recorre la lista para encontrar la primera coincidencia,
-// contar las comparaciones y obtener todas las posiciones encontradas.
-namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
+// Se implementaron los métodos Agregar, Insertar, Eliminar y ToString.
+// También se controla el inicio, el final y la cantidad de nodos.
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+
+namespace ListaEnlazada.Logica
 {
     public class MiListaEnlazada
     {
         private Nodo _inicio;
-        private int _tope;
+        private Nodo _fin;
+        private int _cantidad;
+
+
+        // Indica si la lista está vacía.
+        public bool EstaVacia
+        {
+            get { return _inicio == null; }
+        }
+
+        // Devuelve la cantidad de nodos.
+        public int Cantidad
+        {
+            get { return _cantidad; }
+        }
 
         // Agrega un nodo al final de la lista.
         public void Agregar(int dato)
@@ -18,26 +36,21 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
             if (_inicio == null)
             {
                 _inicio = nuevo;
+                _fin = nuevo;
             }
             else
             {
-                Nodo actual = _inicio;
-
-                while (actual.Siguiente != null)
-                {
-                    actual = actual.Siguiente;
-                }
-
-                actual.Siguiente = nuevo;
+                _fin.Siguiente = nuevo;
+                _fin = nuevo;
             }
 
-            _tope++;
+            _cantidad++;
         }
 
         // Inserta un nodo en la posición indicada.
         public void Insertar(int dato, int posicion)
         {
-            if (posicion < 0 || posicion > _tope)
+            if (posicion < 0 || posicion > _cantidad)
             {
                 throw new Exception("La posición no es válida");
             }
@@ -48,6 +61,16 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
             {
                 nuevo.Siguiente = _inicio;
                 _inicio = nuevo;
+
+                if (_fin == null)
+                {
+                    _fin = nuevo;
+                }
+            }
+            else if (posicion == _cantidad)
+            {
+                _fin.Siguiente = nuevo;
+                _fin = nuevo;
             }
             else
             {
@@ -62,10 +85,10 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
                 actual.Siguiente = nuevo;
             }
 
-            _tope++;
+            _cantidad++;
         }
 
-        // Elimina el nodo de la posición indicada.
+        // Elimina el nodo que está en la posición indicada.
         public void Eliminar(int posicion)
         {
             if (_inicio == null)
@@ -73,7 +96,7 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
                 throw new Exception("La lista está vacía");
             }
 
-            if (posicion < 0 || posicion >= _tope)
+            if (posicion < 0 || posicion >= _cantidad)
             {
                 throw new Exception("La posición no es válida");
             }
@@ -81,6 +104,11 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
             if (posicion == 0)
             {
                 _inicio = _inicio.Siguiente;
+
+                if (_inicio == null)
+                {
+                    _fin = null;
+                }
             }
             else
             {
@@ -92,9 +120,14 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
                 }
 
                 actual.Siguiente = actual.Siguiente.Siguiente;
+
+                if (actual.Siguiente == null)
+                {
+                    _fin = actual;
+                }
             }
 
-            _tope--;
+            _cantidad--;
         }
 
         // Recorre la lista y devuelve sus datos como texto.
@@ -102,7 +135,7 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
         {
             if (_inicio == null)
             {
-                return "Esta vacía";
+                return "Está vacía";
             }
 
             string cadena = "";
@@ -142,10 +175,11 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
             return true;
         }
 
-        // Crea una nueva lista con los números pares.
+        // Obtiene una nueva lista con los números pares.
         public MiListaEnlazada ObtenerPares()
         {
             MiListaEnlazada pares = new MiListaEnlazada();
+
             Nodo actual = _inicio;
 
             while (actual != null)
@@ -161,10 +195,11 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
             return pares;
         }
 
-        // Crea una nueva lista con los números primos.
+        // Obtiene una nueva lista con los números primos.
         public MiListaEnlazada ObtenerPrimos()
         {
             MiListaEnlazada primos = new MiListaEnlazada();
+
             Nodo actual = _inicio;
 
             while (actual != null)
@@ -179,6 +214,13 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
 
             return primos;
         }
+
+
+        // Commit 4: Implementación de algoritmos de búsqueda.
+        // Descripción técnica:
+        // Se recorre la lista para encontrar la primera coincidencia,
+        // contar las comparaciones y obtener todas las posiciones encontradas.
+
         // Busca un dato en la lista y devuelve su primera posición.
         public int BusquedaSecuencial(int dato)
         {
@@ -224,6 +266,7 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
 
         // Obtiene todas las posiciones donde aparece el dato buscado.
         public MiListaEnlazada BuscarTodos(int dato)
+
         {
             MiListaEnlazada posiciones = new MiListaEnlazada();
             Nodo actual = _inicio;
@@ -242,5 +285,193 @@ namespace EDD_ListaEnlazada_Dario_Alvarez_Hernandez.MiListaEnlazada
 
             return posiciones;
         }
+
+
+        // Commit 5: Métodos de ordenamiento.
+
+        // Ordena los datos de menor a mayor utilizando burbuja.
+        public void OrdenarBurbuja()
+        {
+            if (_inicio == null)
+            {
+                return;
+            }
+
+            bool intercambio;
+
+            do
+            {
+                intercambio = false;
+                Nodo actual = _inicio;
+
+                while (actual.Siguiente != null)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int temporal = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = temporal;
+
+                        intercambio = true;
+                    }
+
+                    actual = actual.Siguiente;
+                }
+
+            } while (intercambio);
+        }
+
+        // Ordena la lista seleccionando el menor dato en cada recorrido.
+        public void OrdenarSeleccion()
+        {
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo menor = actual;
+                Nodo siguiente = actual.Siguiente;
+
+                while (siguiente != null)
+                {
+                    if (siguiente.Dato < menor.Dato)
+                    {
+                        menor = siguiente;
+                    }
+
+                    siguiente = siguiente.Siguiente;
+                }
+
+                int temporal = actual.Dato;
+                actual.Dato = menor.Dato;
+                menor.Dato = temporal;
+
+                actual = actual.Siguiente;
+            }
+        }
+
+        // Ordena los datos insertando cada nodo en su posición correcta.
+        public void OrdenarInsercion()
+        {
+            Nodo ordenada = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+
+                if (ordenada == null || ordenada.Dato >= actual.Dato)
+                {
+                    actual.Siguiente = ordenada;
+                    ordenada = actual;
+                }
+                else
+                {
+                    Nodo auxiliar = ordenada;
+
+                    while (auxiliar.Siguiente != null &&
+                           auxiliar.Siguiente.Dato < actual.Dato)
+                    {
+                        auxiliar = auxiliar.Siguiente;
+                    }
+
+                    actual.Siguiente = auxiliar.Siguiente;
+                    auxiliar.Siguiente = actual;
+                }
+
+                actual = siguiente;
+            }
+
+            _inicio = ordenada;
+            _fin = _inicio;
+
+            while (_fin != null && _fin.Siguiente != null)
+            {
+                _fin = _fin.Siguiente;
+            }
+        }
+
+        // Modifica el dato almacenado en una posición.
+        public void Cambiar(int posicion, int nuevoDato)
+        {
+            if (posicion < 0 || posicion >= _cantidad)
+            {
+                throw new Exception("La posición no es válida.");
+            }
+
+            Nodo actual = _inicio;
+
+            for (int i = 0; i < posicion; i++)
+            {
+                actual = actual.Siguiente;
+            }
+
+            actual.Dato = nuevoDato;
+        }
+
+        // Elimina la primera aparición de un valor.
+        public bool EliminarPorValor(int dato)
+        {
+            if (_inicio == null)
+            {
+                return false;
+            }
+
+            if (_inicio.Dato == dato)
+            {
+                _inicio = _inicio.Siguiente;
+                _cantidad--;
+
+                if (_inicio == null)
+                {
+                    _fin = null;
+                }
+
+                return true;
+            }
+
+            Nodo actual = _inicio;
+
+            while (actual.Siguiente != null)
+            {
+                if (actual.Siguiente.Dato == dato)
+                {
+                    actual.Siguiente = actual.Siguiente.Siguiente;
+                    _cantidad--;
+
+                    if (actual.Siguiente == null)
+                    {
+                        _fin = actual;
+                    }
+
+                    return true;
+                }
+
+                actual = actual.Siguiente;
+            }
+
+            return false;
+        }
+
+        // Llena la lista con una cantidad de números aleatorios.
+        // Reemplaza el contenido anterior.
+        public void Llenar(int cantidad)
+        {
+            if (cantidad < 0)
+            {
+                throw new Exception("La cantidad no puede ser negativa.");
+            }
+
+            _inicio = null;
+            _fin = null;
+            _cantidad = 0;
+
+            Random aleatorio = new Random();
+
+            for (int i = 0; i < cantidad; i++)
+            {
+                Agregar(aleatorio.Next(0, 1001));
+            }
+        }
+
     }
 }
